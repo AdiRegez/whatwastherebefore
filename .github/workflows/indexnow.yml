@@ -1,0 +1,111 @@
+# Meldet Suchmaschinen über IndexNow (https://www.indexnow.org), welche Seiten sich geändert haben.
+#
+# Von Hand starten – und erst, NACHDEM die neue Fassung auf dem Webserver liegt:
+# GitHub › Actions › IndexNow › «Run workflow».
+#
+# Gemeldet werden alle Adressen aus sitemap.xml. Der Schlüssel ist der Name der Datei
+# <Schlüssel>.txt im Wurzelverzeichnis; dieselbe Datei muss auch auf dem Webserver liegen
+# (https://whatwastherebefore.com/<Schlüssel>.txt). Das wird vor dem Melden geprüft.
+# Es werden keine Daten von Besucherinnen und Besuchern übertragen.
+name: IndexNow
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  melden:
+    name: Adressen melden
+    runs-on: ubuntu-latest
+    steps:
+      # Bewusst ohne fremde Action (keine Versionspflege nötig): das Repositorium direkt holen.
+      - name: Repositorium holen
+        run: git clone --depth 1 --branch "$GITHUB_REF_NAME" "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" .
+
+      - name: Adressen aus sitemap.xml an IndexNow melden
+        shell: python
+        run: |
+          import json, os, pathlib, re, sys
+          import urllib.error, urllib.parse, urllib.request
+          import xml.etree.ElementTree as ET
+
+          # Die beiden Umgebungsvariablen gibt es nur zum Testen; im Normalfall gelten die Vorgaben.
+          ENDPOINT = os.environ.get("INDEXNOW_ENDPOINT", "https://api.indexnow.org/indexnow")
+          SITE = os.environ.get("INDEXNOW_SITE", "")
+          AGENT = "whatwastherebefore-indexnow/1.0 (+https://github.com/AdiRegez/whatwastherebefore)"
+
+          def stop(message):
+              print("::error::" + message)
+              sys.exit(1)
+
+          def fetch(url, data=None, headers=None):
+              request = urllib.request.Request(url, data=data, headers=dict({"User-Agent": AGENT}, **(headers or {})))
+              try:
+                  with urllib.request.urlopen(request, timeout=30) as response:
+                      return response.status, response.read().decode("utf-8", "replace")
+              except urllib.error.HTTPError as error:
+                  return error.code, error.read().decode("utf-8", "replace")
+              except Exception as error:
+                  return 0, str(error)
+
+          # 1) Schlüssel: die Textdatei im Wurzelverzeichnis, deren Inhalt ihr eigener Name ist
+          keys = []
+          for path in sorted(pathlib.Path(".").glob("*.txt")):
+              content = path.read_text(encoding="utf-8", errors="replace").strip()
+              if content == path.stem and re.fullmatch(r"[A-Za-z0-9-]{8,128}", content):
+                  keys.append(content)
+          if len(keys) != 1:
+              stop("Erwartet wird genau eine Schlüsseldatei <Schlüssel>.txt im Wurzelverzeichnis; gefunden: %d." % len(keys))
+          key = keys[0]
+
+          # 2) Adressen: alle <loc>-Einträge aus sitemap.xml
+          namespace = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+          urls = []
+          for loc in ET.parse("sitemap.xml").getroot().findall("s:url/s:loc", namespace):
+              url = (loc.text or "").strip()
+              if url and url not in urls:
+                  urls.append(url)
+          if not urls:
+              stop("sitemap.xml enthält keine Adressen.")
+          hosts = sorted({urllib.parse.urlsplit(url).netloc for url in urls})
+          if len(hosts) != 1:
+              stop("Alle Adressen in sitemap.xml müssen zum selben Host gehören; gefunden: " + ", ".join(hosts))
+          host = hosts[0]
+          key_location = "https://%s/%s.txt" % (host, key)
+
+          # 3) Liegt die Schlüsseldatei schon auf dem Webserver? Ohne sie lehnt IndexNow die Meldung ab.
+          status, body = fetch((SITE or "https://" + host) + "/" + key + ".txt")
+          if status != 200 or body.strip() != key:
+              stop("Die Schlüsseldatei ist unter %s nicht abrufbar (Antwort: %s). Zuerst die Website samt %s.txt "
+                   "auf den Webserver laden, dann diesen Workflow erneut starten." % (key_location, status or body, key))
+          print("Schlüsseldatei gefunden: " + key_location)
+
+          # 4) Melden
+          payload = {"host": host, "key": key, "keyLocation": key_location, "urlList": urls}
+          status, body = fetch(ENDPOINT, json.dumps(payload).encode("utf-8"),
+                               {"Content-Type": "application/json; charset=utf-8"})
+
+          meaning = {
+              200: "angenommen",
+              202: "angenommen; der Schlüssel wird noch geprüft",
+              400: "abgelehnt: ungültiges Format der Meldung",
+              403: "abgelehnt: Schlüssel ungültig (Schlüsseldatei nicht gefunden oder falscher Inhalt)",
+              422: "abgelehnt: Adressen gehören nicht zum Host, oder der Schlüssel passt nicht",
+              429: "abgelehnt: zu viele Meldungen – später erneut versuchen",
+          }.get(status, "unerwartete Antwort")
+          line = "IndexNow: HTTP %s – %s (%d Adressen, Host %s)" % (status or "–", meaning, len(urls), host)
+          print(line)
+          if body.strip():
+              print(body.strip()[:500])
+          for url in urls:
+              print("  " + url)
+
+          summary = os.environ.get("GITHUB_STEP_SUMMARY")
+          if summary:
+              with open(summary, "a", encoding="utf-8") as out:
+                  out.write("### " + line + "\n\n" + "\n".join("- " + url for url in urls) + "\n")
+
+          if status not in (200, 202):
+              stop(line)
