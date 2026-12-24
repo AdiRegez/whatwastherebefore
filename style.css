@@ -16,6 +16,10 @@
   --faint:      #b3ab9c;   /* Hilfslinien, Legende                 */
   --hairline:   #d9d3c6;   /* feine Ränder                         */
   --measure:    700px;     /* Textbreite – identisch zum Layout    */
+  /* Farben der Spur – identisch zu CONFIG in script.js (revisionInk, mouseColor, mouseClickColor) */
+  --rubric:     #8f4a33;   /* nachträglich Ergänztes               */
+  --mouse:      #e8ce3f;   /* Wege und Ruhepunkte der Maus         */
+  --click:      #3f6e74;   /* Klicks                               */
 }
 
 * { box-sizing: border-box; }
@@ -43,7 +47,9 @@ main {
   padding: 64px 30px 120px;
 }
 
-.hidden { display: none; }
+/* !important: muss auch Elemente ausblenden, die weiter unten eine eigene display-Angabe
+   erhalten (z. B. die Exportzeile .export, die im Raum-Modus verschwinden soll). */
+.hidden { display: none !important; }
 
 em { font-style: italic; }
 
@@ -136,6 +142,21 @@ em { font-style: italic; }
   color: var(--ink-soft);
   font-style: italic;
   margin-top: 30px;
+}
+
+/* Beginn-Knopf und, leiser daneben, der Verweis auf das Beispiel */
+.intro-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 30px;
+  margin-top: 44px;
+}
+.intro-actions .btn-primary { margin-top: 0; }
+.example-link {
+  font-size: 15px;
+  font-style: italic;
+  color: var(--ink-soft);
 }
 
 
@@ -638,6 +659,44 @@ main + .site-foot { margin-top: -40px; }
 .facts { margin: 0 0 18px; }
 .facts dt { font-size: 15px; font-style: italic; color: var(--ink-soft); margin-top: 12px; }
 .facts dd { margin: 2px 0 0; font-size: 18px; }
+
+
+/* ---------------- Beispielseite ---------------- */
+
+/* Einleitung und Leseanleitung stehen in der schmalen Lesespalte (.doc),
+   das Ergebnis dazwischen in der vollen Breite des Werks. */
+.page-example #resultSection { margin-top: 56px; }
+.page-example .doc--after { margin-top: 96px; }
+.page-example .doc--after section:last-child { margin-bottom: 24px; }
+
+.viz-note {
+  margin: 0;
+  padding: 34px 30px;
+  font-size: 15px;
+  font-style: italic;
+  color: var(--sepia);
+}
+
+/* Farbmuster in der Leseanleitung: Punkt (Maus, Ergänzung) und Raute (Klick) */
+.sw {
+  display: inline-block;
+  width: 0.62em;
+  height: 0.62em;
+  margin: 0 0.12em 0 0.1em;
+  border-radius: 50%;
+  vertical-align: 0.02em;
+}
+.sw--rubric { background: var(--rubric); }
+.sw--mouse  { background: var(--mouse); }
+.sw--click  {
+  width: 0.5em;
+  height: 0.5em;
+  margin: 0 0.2em 0 0.18em;
+  border: 1.5px solid var(--click);
+  border-radius: 0;
+  transform: rotate(45deg);
+  vertical-align: 0.06em;
+}
 
 @media (max-width: 620px) {
   .site-head { width: calc(100% - 40px); padding-top: 16px; gap: 10px 18px; }

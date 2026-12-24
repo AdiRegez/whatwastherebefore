@@ -27,8 +27,10 @@
     url:        "https://whatwastherebefore.com",
     host:       "Hostpoint AG, Rapperswil-Jona (CH)",
     year:       "2026",                    // Jahr der Erstveröffentlichung
-    version:    "1.1.1",                   // muss zum Release-Tag auf GitHub passen (v1.1.1)
-    versionDate:"2026-11-18",              // Datum dieser Version (JJJJ-MM-TT)
+    version:    "1.2.0",                   // muss zum Release-Tag auf GitHub passen (v1.2.0);
+                                           // bei einer neuen Version auch «?v=…» in den HTML-Seiten
+                                           // anpassen (siehe README.md, «Neue Version veröffentlichen»)
+    versionDate:"2026-12-24",              // Datum dieser Version (JJJJ-MM-TT)
 
     // ← DOI eintragen, sobald vorhanden – nur die Nummer, ohne https://doi.org/
     //   Empfohlen: die «Concept DOI» von Zenodo (steht für alle Versionen),
@@ -53,12 +55,14 @@
   const DICT = {
     de: {
       title_home:     "What Was There Before – Was vorher da war",
+      title_example:  "Beispiel: Die Giraffe – What Was There Before",
       title_about:    "Über das Projekt – What Was There Before",
       title_research: "Forschung und Zitieren – What Was There Before",
       title_privacy:  "Datenschutz – What Was There Before",
       title_legal:    "Impressum und Kontakt – What Was There Before",
       title_support:  "Unterstützen – What Was There Before",
       desc_home:      "Ein interaktives Kunstwerk, das den Schreibprozess als Palimpsest sichtbar macht: Tempo, Pausen, Streichungen, Ergänzungen und die Spur der Maus.",
+      desc_example:   "Ein Beispiel zum Ansehen: ein kurzer Text über die Giraffe, dessen Schreibverlauf als Palimpsest sichtbar wird – mit Tempo, Pausen, Streichungen, Ergänzungen und Mausspur.",
       desc_about:     "Idee und verwandte Arbeiten: wie What Was There Before Schreibforschung, Spur und Palimpsest zu einem navigierbaren Bild des Schreibens verbindet.",
       desc_research:  "What Was There Before in Forschung und Lehre: Zitiervorschlag, DOI, Quellcode, Lizenz und Versionen.",
       desc_privacy:   "Datenschutz bei What Was There Before: Was du schreibst, bleibt in deinem Browser. Keine Cookies, kein Tracking.",
@@ -66,6 +70,7 @@
       desc_support:   "What Was There Before ist frei, werbefrei und ohne Tracking. Wer das Werk unterstützen möchte, kann dies über GitHub Sponsors tun – einmalig oder regelmässig.",
       placeholder:   "Beginne zu schreiben …",
       viewmodeLabel: "Ansicht",
+      vizLabel:      "Palimpsest des Beispiels: der fertige Text, dahinter die verworfenen Fassungen und die Spur der Maus",
       langLabel:     "Sprache",
       navLabel:      "Hauptnavigation",
       footNavLabel:  "Weitere Seiten",
@@ -81,12 +86,14 @@
     },
     en: {
       title_home:     "What Was There Before",
+      title_example:  "Example: The giraffe – What Was There Before",
       title_about:    "About the project – What Was There Before",
       title_research: "Research and citation – What Was There Before",
       title_privacy:  "Privacy – What Was There Before",
       title_legal:    "Legal notice and contact – What Was There Before",
       title_support:  "Support – What Was There Before",
       desc_home:      "An interactive artwork that makes the writing process visible as a palimpsest: tempo, pauses, deletions, additions and the trail of the mouse.",
+      desc_example:   "An example to look at: a short text about the giraffe whose writing process becomes visible as a palimpsest – with tempo, pauses, deletions, additions and the mouse trail.",
       desc_about:     "Idea and related work: how What Was There Before combines writing research, trace and palimpsest into a navigable image of writing.",
       desc_research:  "What Was There Before in research and teaching: how to cite, DOI, source code, licence and versions.",
       desc_privacy:   "Privacy at What Was There Before: what you write stays in your browser. No cookies, no tracking.",
@@ -94,6 +101,7 @@
       desc_support:   "What Was There Before is free, ad-free and tracking-free. If you would like to support the work, you can do so via GitHub Sponsors – once or regularly.",
       placeholder:   "Start writing …",
       viewmodeLabel: "View",
+      vizLabel:      "Palimpsest of the example: the finished text, behind it the discarded versions and the trail of the mouse",
       langLabel:     "Language",
       navLabel:      "Main navigation",
       footNavLabel:  "More pages",

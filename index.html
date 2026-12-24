@@ -40,7 +40,7 @@
   <link rel="icon" href="favicon.ico" sizes="32x32" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <meta name="theme-color" content="#f4f1eb" />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=1.2.0" />
 </head>
 <body data-page="home" data-stage="intro">
 
@@ -98,9 +98,12 @@
         </div>
       </div>
 
-      <button id="startButton" class="btn btn-primary">
-        <span data-lang="de">BEGINN</span><span data-lang="en">BEGIN</span>
-      </button>
+      <div class="intro-actions">
+        <button id="startButton" class="btn btn-primary">
+          <span data-lang="de">BEGINN</span><span data-lang="en">BEGIN</span>
+        </button>
+        <a class="example-link" href="example.html" data-internal="example.html"><span data-lang="de">Zuerst ein Beispiel ansehen</span><span data-lang="en">See an example first</span></a>
+      </div>
 
       <p class="privacy-note">
         <span data-lang="de">Was du schreibst, bleibt in deinem Browser. Nichts wird gespeichert oder übertragen.</span>
@@ -233,6 +236,7 @@
 
   <footer class="site-foot">
     <nav class="foot-nav" data-i18n-aria="footNavLabel" aria-label="Weitere Seiten">
+      <a href="example.html" data-internal="example.html"><span data-lang="de">Beispiel</span><span data-lang="en">Example</span></a>
       <a href="about.html" data-internal="about.html"><span data-lang="de">Über das Projekt</span><span data-lang="en">About the project</span></a>
       <a href="research.html" data-internal="research.html"><span data-lang="de">Forschung &amp; Zitieren</span><span data-lang="en">Research &amp; citation</span></a>
       <a href="privacy.html" data-internal="privacy.html"><span data-lang="de">Datenschutz</span><span data-lang="en">Privacy</span></a>
@@ -241,14 +245,14 @@
     </nav>
     <p class="foot-meta">
       <span>&copy; <span data-site="year">2026</span> <span data-site="author">Adrian Regez</span></span>
-      <span><a href="research.html#versionen" data-internal="research.html#versionen">Version <span data-site="version">1.0.0</span></a></span>
+      <span><a href="research.html#versionen" data-internal="research.html#versionen">Version <span data-site="version">1.2.0</span></a></span>
       <span><a href="mailto:contact@whatwastherebefore.com" data-mail>contact@whatwastherebefore.com</a></span>
       <span data-when="repo" hidden><a href="#" data-site-href="repo" target="_blank" rel="noopener noreferrer">GitHub</a></span>
       <span data-when="doi" hidden><a href="#" data-site-href="doi" target="_blank" rel="noopener noreferrer">DOI <span data-site="doi"></span></a></span>
     </p>
   </footer>
 
-  <script src="site.js"></script>
-  <script src="script.js"></script>
+  <script src="site.js?v=1.2.0"></script>
+  <script src="script.js?v=1.2.0"></script>
 </body>
 </html>

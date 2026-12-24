@@ -40,7 +40,7 @@
   <link rel="icon" href="favicon.ico" sizes="32x32" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <meta name="theme-color" content="#f4f1eb" />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=1.2.0" />
 </head>
 <body data-page="research" class="page-info">
 
@@ -132,7 +132,7 @@
         <span data-lang="en">When referring to the work, please give the author, title, version and <span data-when="doi" hidden>DOI</span><span data-when="!doi">address</span>. A suggestion in APA style (7th edition):</span>
       </p>
       <div class="cite-block">
-        <p id="citeText" class="cite-text">Regez, A. (2026). <i>What Was There Before / Was vorher da war</i> (Version 1.1.1) [Interaktive Webanwendung]. https://doi.org/10.5281/zenodo.23191900</p>
+        <p id="citeText" class="cite-text">Regez, A. (2026). <i>What Was There Before / Was vorher da war</i> (Version 1.2.0) [Interaktive Webanwendung]. https://doi.org/10.5281/zenodo.23191900</p>
         <button type="button" class="btn" data-copy="citeText"><span class="copy-label" data-i18n="copy">Kopieren</span></button>
       </div>
       <div class="cite-block">
@@ -222,10 +222,15 @@
     <section id="versionen">
       <h2><span data-lang="de">Versionen</span><span data-lang="en">Versions</span></h2>
       <p>
-        <span data-lang="de">Aktuell: Version <span data-site="version">1.0.0</span>. Kleine Korrekturen erhöhen die letzte Stelle, neue Funktionen die mittlere, grundlegende Änderungen die erste. Wer das Werk zitiert, gibt die Version an.</span>
-        <span data-lang="en">Current: version <span data-site="version">1.0.0</span>. Small fixes raise the last number, new features the middle one, fundamental changes the first. Please state the version when citing the work.</span>
+        <span data-lang="de">Aktuell: Version <span data-site="version">1.2.0</span>. Kleine Korrekturen erhöhen die letzte Stelle, neue Funktionen die mittlere, grundlegende Änderungen die erste. Wer das Werk zitiert, gibt die Version an.</span>
+        <span data-lang="en">Current: version <span data-site="version">1.2.0</span>. Small fixes raise the last number, new features the middle one, fundamental changes the first. Please state the version when citing the work.</span>
       </p>
-      <h3>1.1.1 &ndash; <span data-site="versionDate">2026-11-18</span></h3>
+      <h3>1.2.0 &ndash; <span data-site="versionDate">2026-12-24</span></h3>
+      <p>
+        <span data-lang="de">Neu: eine <a href="example.html" data-internal="example.html">Beispielseite</a>. Ein kurzer Text über die Giraffe zeigt als Palimpsest alles, was das Werk aufzeichnet; sein Schreibverlauf ist als Partitur notiert und wird vom Werk selbst gezeichnet, als Komposition wie als Raum. Korrekturen: In der Komposition wird die Beschriftung der Y-Achse nicht mehr abgeschnitten; beim Erkunden des Raums verschwindet die Exportzeile der Komposition, wie es vorgesehen war. Suchmaschinen erfahren über IndexNow, welche Seiten sich geändert haben; dabei werden keine Daten von Besucherinnen und Besuchern übertragen. Keine Änderung an der Aufzeichnung des Schreibens.</span>
+        <span data-lang="en">New: an <a href="example.html" data-internal="example.html">example page</a>. A short text about the giraffe shows, as a palimpsest, everything the work records; its writing process is noted down as a score and drawn by the work itself, as a composition and as a space. Fixes: in the composition the label of the Y axis is no longer cut off; when exploring the space, the composition&rsquo;s export row is hidden, as was intended. Search engines learn via IndexNow which pages have changed; no visitor data is transmitted in the process. No change to how writing is recorded.</span>
+      </p>
+      <h3>1.1.1 &ndash; 2026-11-18</h3>
       <p>
         <span data-lang="de">Lizenzangaben: Jede Datei trägt jetzt maschinenlesbare Urheber- und Lizenzvermerke nach dem REUSE-Standard; die Lizenztexte liegen im Ordner LICENSES. LICENSE.txt hält fest, dass die Seitentexte und das in die Seiten eingebettete Logo unter CC BY 4.0 stehen. Gestaltung: grössere Bildmarke; die beiden Geister-Fassungen des Titels treiben jetzt langsam in die Tiefe und zurück, wie die Schichten im Werk. Beim Wechsel der Sprache oder Seite springt das Layout nicht mehr seitlich. Keine Änderung an der Funktion des Werks.</span>
         <span data-lang="en">Licensing: every file now carries machine-readable copyright and licence notices following the REUSE standard; licence texts are in the LICENSES folder. LICENSE.txt states that the page texts and the logo embedded in the pages are licensed under CC BY 4.0. Design: larger logo; the two ghost versions of the title now drift slowly into depth and back, like the layers in the work. The layout no longer shifts sideways when switching language or page. No change to how the work functions.</span>
@@ -257,6 +262,7 @@
 
   <footer class="site-foot">
     <nav class="foot-nav" data-i18n-aria="footNavLabel" aria-label="Weitere Seiten">
+      <a href="example.html" data-internal="example.html"><span data-lang="de">Beispiel</span><span data-lang="en">Example</span></a>
       <a href="about.html" data-internal="about.html"><span data-lang="de">Über das Projekt</span><span data-lang="en">About the project</span></a>
       <a href="research.html" data-internal="research.html"><span data-lang="de">Forschung &amp; Zitieren</span><span data-lang="en">Research &amp; citation</span></a>
       <a href="privacy.html" data-internal="privacy.html"><span data-lang="de">Datenschutz</span><span data-lang="en">Privacy</span></a>
@@ -265,13 +271,13 @@
     </nav>
     <p class="foot-meta">
       <span>&copy; <span data-site="year">2026</span> <span data-site="author">Adrian Regez</span></span>
-      <span><a href="research.html#versionen" data-internal="research.html#versionen">Version <span data-site="version">1.0.0</span></a></span>
+      <span><a href="research.html#versionen" data-internal="research.html#versionen">Version <span data-site="version">1.2.0</span></a></span>
       <span><a href="mailto:contact@whatwastherebefore.com" data-mail>contact@whatwastherebefore.com</a></span>
       <span data-when="repo" hidden><a href="#" data-site-href="repo" target="_blank" rel="noopener noreferrer">GitHub</a></span>
       <span data-when="doi" hidden><a href="#" data-site-href="doi" target="_blank" rel="noopener noreferrer">DOI <span data-site="doi"></span></a></span>
     </p>
   </footer>
 
-  <script src="site.js"></script>
+  <script src="site.js?v=1.2.0"></script>
 </body>
 </html>

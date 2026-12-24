@@ -6,9 +6,10 @@ Adrian Regez · contact@whatwastherebefore.com
 
 -------------------------------------------------------------------------------
 PROGRAMMCODE / SOURCE CODE
-(*.html, style.css, script.js, site.js, CITATION.cff, .zenodo.json, robots.txt,
-sitemap.xml, REUSE.toml, .github/) – ausgenommen die unten genannten Texte und
-das Logo / except the texts and the logo listed below
+(*.html, style.css, script.js, site.js, example.js, CITATION.cff, .zenodo.json,
+robots.txt, sitemap.xml, REUSE.toml, .github/, die IndexNow-Schlüsseldatei / the
+IndexNow key file) – ausgenommen die unten genannten Texte und das Logo / except
+the texts and the logo listed below
 -------------------------------------------------------------------------------
 
 MIT License
@@ -35,10 +36,13 @@ SOFTWARE.
 
 -------------------------------------------------------------------------------
 TEXTE UND ABBILDUNGEN / TEXTS AND IMAGES
-(Texte der Website und README.md; das Logo, auch wo es als SVG in die HTML-Seiten
-eingebettet ist; favicon.svg, favicon.ico, apple-touch-icon.png, og-image.png /
-website texts and README.md; the logo, including where it is embedded as SVG in
-the HTML pages; favicon.svg, favicon.ico, apple-touch-icon.png, og-image.png)
+(Texte der Website – einschliesslich des Beispieltexts über die Giraffe in
+example.html und example.js – und README.md; das Logo, auch wo es als SVG in die
+HTML-Seiten eingebettet ist; favicon.svg, favicon.ico, apple-touch-icon.png,
+og-image.png / website texts – including the example text about the giraffe in
+example.html and example.js – and README.md; the logo, including where it is
+embedded as SVG in the HTML pages; favicon.svg, favicon.ico, apple-touch-icon.png,
+og-image.png)
 -------------------------------------------------------------------------------
 
 Creative Commons Attribution 4.0 International (CC BY 4.0)

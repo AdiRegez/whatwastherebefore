@@ -24,6 +24,7 @@
      8.  SVG-Rendering   – dieselbe Geometrie für Bildschirm und Export
      9.  Export          – SVG / PNG / JPG, ohne Abschneiden
     10.  Ablauf & UI     – Intro → Schreiben → Ergebnis
+    11.  Partitur        – Wiedergabe eines notierten Schreibverlaufs (Beispielseite)
    ============================================================================ */
 
 (function () {
@@ -841,7 +842,9 @@
 
   function buildLegend(x0, y0, w, h) {
     const lx = x0 + 30;
-    const ly = y0 + h - 34;
+    // Ursprung so hoch setzen, dass auch die Y-Achse samt Beschriftung (reicht bis
+    // 51 px unter den Ursprung) innerhalb des Bildes bleibt.
+    const ly = y0 + h - 64;
     const col = CONFIG.faint;
     const fam = CONFIG.font;
     const L = 52;
@@ -1349,13 +1352,13 @@
     mouseClicks = [];
     mouseLastSampleAt = 0;
     editorMetrics = null;
-    el.editor.value = "";
+    if (el.editor) el.editor.value = "";   // die Beispielseite hat kein Schreibfeld
   }
 
   function show(section) {
-    el.intro.classList.toggle("hidden", section !== "intro");
-    el.writing.classList.toggle("hidden", section !== "writing");
-    el.result.classList.toggle("hidden", section !== "result");
+    if (el.intro)   el.intro.classList.toggle("hidden", section !== "intro");
+    if (el.writing) el.writing.classList.toggle("hidden", section !== "writing");
+    if (el.result)  el.result.classList.toggle("hidden", section !== "result");
     document.body.setAttribute("data-stage", section);   // Fusszeile beim Schreiben ausblenden
     window.scrollTo({ top: 0, behavior: "auto" });
   }
@@ -1380,7 +1383,12 @@
     show("intro");
   }
 
+  let inited = false;
+
   function init() {
+    if (inited) return;      // playScore() ruft init() ebenfalls auf – nur einmal einrichten
+    inited = true;
+
     el = {
       intro:      document.getElementById("intro"),
       writing:    document.getElementById("writingSection"),
@@ -1399,13 +1407,22 @@
       controls3d: document.getElementById("controls3d"),
     };
 
-    document.getElementById("startButton").addEventListener("click", begin);
-    document.getElementById("finishButton").addEventListener("click", finish);
-    document.getElementById("restartButton").addEventListener("click", restart);
+    // Die Beispielseite (example.html) zeigt dieselbe Ergebnisansicht, hat aber
+    // weder Intro noch Schreibfeld. Deshalb wird nur gebunden, was es gibt.
+    const on = (id, type, fn) => {
+      const node = document.getElementById(id);
+      if (node) node.addEventListener(type, fn);
+    };
 
-    document.getElementById("exportPng").addEventListener("click", () => exportRaster("png"));
-    document.getElementById("exportJpg").addEventListener("click", () => exportRaster("jpg"));
-    document.getElementById("exportSvg").addEventListener("click", exportSVG);
+    on("startButton", "click", begin);
+    on("finishButton", "click", finish);
+    on("restartButton", "click", restart);
+
+    on("exportPng", "click", () => exportRaster("png"));
+    on("exportJpg", "click", () => exportRaster("jpg"));
+    on("exportSvg", "click", exportSVG);
+
+    if (!el.viz) return;     // Seite ohne Werkfläche: nichts weiter einzurichten
 
     // Ansichtsmodus: Komposition (flach) ⇄ Raum erkunden (3D)
     if (el.modeFlat)  el.modeFlat.addEventListener("click", () => setViewMode("flat"));
@@ -1420,12 +1437,9 @@
     );
 
     // Snapshot der aktuellen 3D-Ansicht
-    const snapSvg = document.getElementById("snapSvg");
-    const snapPng = document.getElementById("snapPng");
-    const snapJpg = document.getElementById("snapJpg");
-    if (snapSvg) snapSvg.addEventListener("click", () => snapshot3D("svg"));
-    if (snapPng) snapPng.addEventListener("click", () => snapshot3D("png"));
-    if (snapJpg) snapJpg.addEventListener("click", () => snapshot3D("jpg"));
+    on("snapSvg", "click", () => snapshot3D("svg"));
+    on("snapPng", "click", () => snapshot3D("png"));
+    on("snapJpg", "click", () => snapshot3D("jpg"));
 
     // Maus & Touch: drehen / zoomen / verschieben im Raum
     el.viz.addEventListener("pointerdown", onVizDown);
@@ -1442,6 +1456,8 @@
     el.showDeleted.addEventListener("change", renderVisualization);
     el.showLegend.addEventListener("change", renderVisualization);
     if (el.showMouse) el.showMouse.addEventListener("change", renderVisualization);
+
+    if (!el.editor) return;  // ab hier: nur mit Schreibfeld (das Werk selbst)
 
     // Aufzeichnung
     el.editor.addEventListener("keydown", onKeyDown);
@@ -1472,6 +1488,259 @@
       if ((e.ctrlKey || e.metaKey) && e.key === "Enter") { e.preventDefault(); finish(); }
     });
   }
+
+  /* ==========================================================================
+     11 · PARTITUR  (Wiedergabe eines notierten Schreibverlaufs)
+     ------------------------------------------------------------------------
+     Für die Beispielseite. Ein Schreibverlauf, der als "Partitur" notiert ist
+     (siehe example.js), wird Schritt für Schritt durch DIESELBE Aufzeichnung
+     geschickt wie echtes Tippen: reconcile() für jede einzelne Eingabe,
+     dieselben Felder für Tastendauer, Mausweg und Klicks. Nur die Uhr ist
+     gedacht statt gemessen – so entsteht das Bild sofort und bei jedem Aufruf
+     gleich. Orte der Maus werden nicht in Pixeln notiert, sondern aus dem Satz
+     des Textes im jeweiligen Augenblick berechnet: Ein Klick "vor ein Wort"
+     landet auf jedem Gerät und in jeder Schrift vor diesem Wort.
+
+     Schritte – je ein Array, das erste Element nennt die Art:
+       ["type", "Text", { ms, dwell, vary }]  tippen; ms = Abstand der Anschläge,
+                                              dwell = Tastendauer, vary = Streuung;
+                                              "\n" im Text ist die Eingabetaste
+       ["wait", ms]                           Zeit vergeht (die Maus ruht)
+       ["back", n, { ms }]                    n-mal Rücktaste (jede ist eine Löschschicht)
+       ["cut"]                                Auswahl mit einem Tastendruck löschen
+       ["enter", u, zeile]                    Zeiger betritt das Schreibfeld
+       ["move", ziel, { ms, bend }]           Zeiger bewegen, ohne zu klicken
+                                              (bend = Krümmung des Wegs, 0 = gerade)
+       ["park", dx, dy, { ms }]               Zeiger zur Seite legen (relativ, in px)
+       ["click", ziel]                        Klick: setzt die Schreibmarke
+       ["dbl", "Wort"]                        Doppelklick: wählt das Wort aus
+       ["tri", "Stelle im Absatz"]            Dreifachklick: wählt den Absatz aus
+       ["drag", "Textstelle", { ms }]         mit gedrückter Taste darüberziehen:
+                                              wählt die Stelle aus
+       ["leave", dx, dy]                      Zeiger verlässt das Schreibfeld
+     Ziele:  "end" (Textende) · { before: "…" } · { after: "…" } ·
+             { at: [u, zeile] } – u = Anteil der Zeilenbreite (0…1),
+             zeile = Zeilennummer ab 0, auch gebrochen;
+             mit dy (px) lässt sich jedes Ziel nach unten/oben versetzen
+     Eine Textstelle, die im Text (noch) nicht vorkommt, lässt den Schritt aus;
+     die Rückgabe nennt solche Schritte unter "skipped".
+     ======================================================================== */
+  function playScore(steps, opt) {
+    init();
+    opt = opt || {};
+    resetState();
+    startTime = 0;
+    lastInputTime = 0;
+    if (opt.wrapWidth > 60) CONFIG.wrapWidth = Math.round(opt.wrapWidth);
+
+    // Deterministischer Zufall (mulberry32): gleiche Partitur → gleiches Bild
+    let seed = (opt.seed >>> 0) || 1;
+    const rnd = () => {
+      seed = (seed + 0x6D2B79F5) >>> 0;
+      let r = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+      r = (r + Math.imul(r ^ (r >>> 7), 61 | r)) ^ r;
+      return ((r ^ (r >>> 14)) >>> 0) / 4294967296;
+    };
+    const vary = (v, f) => v * (1 + f * (rnd() * 2 - 1));
+
+    let T = 0;                // gedachte Uhr: ms seit Beginn
+    let val = "";             // Inhalt des gedachten Schreibfelds
+    let a = 0, b = 0;         // Auswahl [a, b) – bei a === b nur die Schreibmarke
+    const ptr = { x: 0, y: 0, inside: false };
+    const midY = CONFIG.baseSize * 0.55;     // Höhe des Zeigers innerhalb einer Zeile
+    const skipped = [];
+
+    // --- Tastatur: jede Eingabe läuft durch reconcile(), genau wie in onInput() ---
+    const input = (next) => {
+      reconcile(val, next, T);
+      val = next; prevValue = next; lastInputTime = T;
+    };
+    const press = (c, dwell) => {
+      dwellQueue = [];
+      input(val.slice(0, a) + c + val.slice(b));     // ersetzt eine allfällige Auswahl
+      a = b = a + c.length;
+      const ch = dwellQueue[dwellQueue.length - 1];  // Tastendauer wie in onKeyUp()
+      if (ch && ch.dwell == null) ch.dwell = dwell;
+      dwellQueue = [];
+    };
+    const erase = () => {                            // Rücktaste bzw. Auswahl löschen
+      if (a === b) { if (a === 0) return; a -= 1; }
+      input(val.slice(0, a) + val.slice(b));
+      b = a;
+    };
+
+    // --- Textstellen → Orte im Satz, wie er in diesem Augenblick steht ---
+    const indexOf = (str, nth) => {
+      let i = -1;
+      for (let k = 0; k <= (nth | 0); k++) { i = val.indexOf(str, i + 1); if (i < 0) break; }
+      return i;
+    };
+    const caretXY = (i, afterPrev) => {
+      const items = layout(liveChars);
+      const prev = items[i - 1], cur = items[i];
+      if (afterPrev && prev && !prev.newline) return { x: prev.gx + prev.adv, y: prev.gy + midY };
+      if (cur) return { x: cur.gx, y: cur.gy + midY };
+      if (prev) return prev.newline ? { x: 0, y: prev.gy + CONFIG.lineHeight + midY }
+                                    : { x: prev.gx + prev.adv, y: prev.gy + midY };
+      return { x: 0, y: midY };
+    };
+    // Ziel → { i: Index der Schreibmarke (oder -1 ohne Textbezug), x, y } bzw. null
+    const resolve = (z) => {
+      const spec = (z && typeof z === "object") ? z : {};   // (Zeichenketten haben selbst ein .at)
+      const dy = spec.dy || 0;                              // z. B. unter der Zeile entlangfahren
+      if (Array.isArray(spec.at)) {
+        return { i: -1, x: spec.at[0] * CONFIG.wrapWidth, y: spec.at[1] * CONFIG.lineHeight + midY + dy };
+      }
+      let i = -1, after = false;
+      if (z === "end") { i = val.length; after = true; }
+      else if (spec.before != null) { i = indexOf(spec.before, spec.nth); }
+      else if (spec.after != null) {
+        i = indexOf(spec.after, spec.nth);
+        if (i >= 0) { i += spec.after.length; after = true; }
+      }
+      if (i < 0) return null;
+      const xy = caretXY(i, after);
+      return { i: i, x: xy.x, y: xy.y + dy };
+    };
+
+    // --- Maus: Abtastpunkte in Textkoordinaten, wie in onEditorPointerMove() ---
+    const sample = (x, y) => {
+      x = clamp(x, 1, CONFIG.wrapWidth - 1); y = Math.max(1, y);
+      if (!ptr.inside) {
+        mouseCurrentStroke = [];
+        mouseStrokes.push(mouseCurrentStroke);
+        ptr.inside = true;
+      }
+      mouseCurrentStroke.push({ x: x, y: y, t: T });
+      ptr.x = x; ptr.y = y;
+    };
+    const glide = (x, y, ms, curve) => {
+      x = clamp(x, 3, CONFIG.wrapWidth - 3); y = Math.max(3, y);
+      if (!ptr.inside) { sample(x, y); return; }
+      const x0 = ptr.x, y0 = ptr.y, dist = Math.hypot(x - x0, y - y0);
+      if (dist < 0.5) return;
+      const dur = ms || vary(clamp(230 + dist * 1.1, 260, 1200), 0.15);
+      const n = Math.max(2, Math.round(dur / 44));         // ein Punkt etwa alle 44 ms
+      const bend = (rnd() - 0.5) * (curve == null ? 0.24 : curve) * dist;   // leicht gekrümmter Weg
+      const cx = (x0 + x) / 2 - (y - y0) / dist * bend;
+      const cy = (y0 + y) / 2 + (x - x0) / dist * bend;
+      const t0 = T;
+      for (let k = 1; k <= n; k++) {
+        const u = k / n;
+        const e = u * u * u * (u * (6 * u - 15) + 10);     // weich anfahren und abbremsen
+        const w = k < n ? 0.8 : 0;                         // leichtes Zittern der Hand
+        T = t0 + dur * u;
+        sample((1 - e) * (1 - e) * x0 + 2 * (1 - e) * e * cx + e * e * x + (rnd() - 0.5) * w,
+               (1 - e) * (1 - e) * y0 + 2 * (1 - e) * e * cy + e * e * y + (rnd() - 0.5) * w);
+      }
+    };
+    const clicks = (n) => {
+      T += vary(80, 0.25);                                 // kurzes Zielen vor dem Klick
+      for (let k = 0; k < n; k++) {
+        if (k) T += vary(125, 0.2);
+        mouseClicks.push({ x: ptr.x + (k ? (rnd() - 0.5) * 1.6 : 0),
+                           y: ptr.y + (k ? (rnd() - 0.5) * 1.6 : 0), t: T });
+      }
+      T += vary(90, 0.2);
+    };
+
+    // --- Die Partitur abspielen ---
+    for (let n = 0; n < steps.length; n++) {
+      const st = steps[n], kind = st[0], arg = st[1];
+      const o = (st[st.length - 1] && typeof st[st.length - 1] === "object" && st.length > 2)
+        ? st[st.length - 1] : {};
+
+      if (kind === "wait") {
+        T += arg;
+
+      } else if (kind === "type") {
+        const ms = o.ms || 165, vr = o.vary == null ? 0.26 : o.vary, dw = o.dwell || 104;
+        for (const c of arg) {
+          let gap = vary(ms, vr);
+          if (c !== " " && c !== "\n" && val[a - 1] === " ") gap *= 1.22;   // Wortanfang: kleines Zögern
+          T += gap;
+          press(c, vary(dw, 0.28));
+        }
+
+      } else if (kind === "back") {
+        for (let k = 0; k < arg; k++) { T += vary(o.ms || 118, 0.18); erase(); }
+
+      } else if (kind === "cut") {
+        if (a === b) { skipped.push(n); continue; }
+        T += vary(260, 0.2);
+        erase();
+
+      } else if (kind === "enter") {
+        ptr.inside = false;
+        sample(arg * CONFIG.wrapWidth, st[2] * CONFIG.lineHeight + midY);
+
+      } else if (kind === "move") {
+        const z = resolve(arg);
+        if (!z) { skipped.push(n); continue; }
+        glide(z.x, z.y, o.ms, o.bend);
+
+      } else if (kind === "park") {
+        glide(ptr.x + arg, ptr.y + st[2], o.ms);
+
+      } else if (kind === "click") {
+        const z = resolve(arg);
+        if (!z || z.i < 0) { skipped.push(n); continue; }
+        glide(z.x, z.y, o.ms);
+        clicks(1);
+        a = b = z.i;
+
+      } else if (kind === "dbl") {
+        const i = indexOf(arg, o.nth);
+        if (i < 0) { skipped.push(n); continue; }
+        const p0 = caretXY(i, false), p1 = caretXY(i + arg.length, true);
+        glide(p0.y === p1.y ? (p0.x + p1.x) / 2 : p0.x + 8, p0.y, o.ms);
+        clicks(2);
+        a = i; b = i + arg.length;
+
+      } else if (kind === "tri") {
+        const i = indexOf(arg, o.nth);
+        if (i < 0) { skipped.push(n); continue; }
+        const from = val.lastIndexOf("\n", i - 1) + 1;
+        let to = val.indexOf("\n", i); if (to < 0) to = val.length;
+        const p = caretXY(Math.min(i + Math.ceil(arg.length / 2), to), false);
+        glide(p.x, p.y, o.ms);
+        clicks(3);
+        a = from; b = to;
+
+      } else if (kind === "drag") {
+        const i = indexOf(arg, o.nth);
+        if (i < 0) { skipped.push(n); continue; }
+        const p0 = caretXY(i, false), p1 = caretXY(i + arg.length, true);
+        glide(p0.x, p0.y);
+        clicks(1);                                          // Taste drücken …
+        glide(p1.x, p1.y, o.ms || vary(340 + Math.hypot(p1.x - p0.x, p1.y - p0.y) * 2.4, 0.1));
+        T += vary(110, 0.2);                                // … und loslassen
+        a = i; b = i + arg.length;
+
+      } else if (kind === "leave") {
+        glide(ptr.x + arg, ptr.y + st[2], o.ms);
+        ptr.inside = false;
+        mouseCurrentStroke = null;
+
+      } else {
+        skipped.push(n);
+      }
+    }
+
+    // --- Abschluss wie finish(): Oberfläche festhalten und zeichnen ---
+    finishRel = T - startTime;
+    if (el.finalText) el.finalText.textContent = val;
+    if (el.viz) {
+      if (viewMode === "space") { resetCamera(); render3D(false); }
+      else renderStatic();
+    }
+    return { text: val, ms: Math.round(T), skipped: skipped };
+  }
+
+  // Öffentlich für example.js (window.WWTB wird in site.js angelegt)
+  window.WWTB = window.WWTB || {};
+  window.WWTB.playScore = playScore;
+
 
   // Sprachwechsel: Achsenbeschriftungen im Bild neu setzen, ohne den Text zu verlieren
   document.addEventListener("wwtb:langchange", () => {

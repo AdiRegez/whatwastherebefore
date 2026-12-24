@@ -11,8 +11,10 @@ SPDX-FileCopyrightText = "2026 Adrian Regez"
 SPDX-License-Identifier = "CC-BY-4.0"
 
 # Technische Dateien und Metadaten
+# (die letzte Datei ist die IndexNow-Schlüsseldatei; sie darf nur den Schlüssel enthalten.
+#  Bei einem neuen Schlüssel hier den Dateinamen anpassen.)
 [[annotations]]
-path = ["CITATION.cff", ".zenodo.json", "robots.txt", "sitemap.xml", "REUSE.toml", ".github/**"]
+path = ["CITATION.cff", ".zenodo.json", "robots.txt", "sitemap.xml", "REUSE.toml", ".github/**", "d98eb1a4c1a79c9c66d4fdb1bb64356b.txt"]
 precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 Adrian Regez"
 SPDX-License-Identifier = "MIT"

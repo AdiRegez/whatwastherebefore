@@ -6,7 +6,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://whatwastherebefore.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://whatwastherebefore.com/?lang=en"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://whatwastherebefore.com/"/>
-    <lastmod>2026-10-28</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
@@ -14,15 +14,31 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://whatwastherebefore.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://whatwastherebefore.com/?lang=en"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://whatwastherebefore.com/"/>
-    <lastmod>2026-10-28</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://whatwastherebefore.com/example.html</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://whatwastherebefore.com/example.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://whatwastherebefore.com/example.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://whatwastherebefore.com/example.html"/>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://whatwastherebefore.com/example.html?lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://whatwastherebefore.com/example.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://whatwastherebefore.com/example.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://whatwastherebefore.com/example.html"/>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://whatwastherebefore.com/about.html</loc>
     <xhtml:link rel="alternate" hreflang="de" href="https://whatwastherebefore.com/about.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://whatwastherebefore.com/about.html?lang=en"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://whatwastherebefore.com/about.html"/>
-    <lastmod>2026-10-28</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -30,7 +46,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://whatwastherebefore.com/about.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://whatwastherebefore.com/about.html?lang=en"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://whatwastherebefore.com/about.html"/>
-    <lastmod>2026-10-28</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -38,7 +54,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://whatwastherebefore.com/research.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://whatwastherebefore.com/research.html?lang=en"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://whatwastherebefore.com/research.html"/>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -46,7 +62,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://whatwastherebefore.com/research.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://whatwastherebefore.com/research.html?lang=en"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://whatwastherebefore.com/research.html"/>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -54,7 +70,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://whatwastherebefore.com/privacy.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://whatwastherebefore.com/privacy.html?lang=en"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://whatwastherebefore.com/privacy.html"/>
-    <lastmod>2026-10-28</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.3</priority>
   </url>
   <url>
@@ -62,7 +78,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://whatwastherebefore.com/privacy.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://whatwastherebefore.com/privacy.html?lang=en"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://whatwastherebefore.com/privacy.html"/>
-    <lastmod>2026-10-28</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.3</priority>
   </url>
   <url>
@@ -70,7 +86,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://whatwastherebefore.com/legal.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://whatwastherebefore.com/legal.html?lang=en"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://whatwastherebefore.com/legal.html"/>
-    <lastmod>2026-10-28</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.3</priority>
   </url>
   <url>
@@ -78,7 +94,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://whatwastherebefore.com/legal.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://whatwastherebefore.com/legal.html?lang=en"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://whatwastherebefore.com/legal.html"/>
-    <lastmod>2026-10-28</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.3</priority>
   </url>
   <url>
@@ -86,7 +102,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://whatwastherebefore.com/support.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://whatwastherebefore.com/support.html?lang=en"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://whatwastherebefore.com/support.html"/>
-    <lastmod>2026-10-28</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.5</priority>
   </url>
   <url>
@@ -94,7 +110,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://whatwastherebefore.com/support.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://whatwastherebefore.com/support.html?lang=en"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://whatwastherebefore.com/support.html"/>
-    <lastmod>2026-10-28</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.5</priority>
   </url>
 </urlset>
